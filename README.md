@@ -25,7 +25,7 @@ make smoke
 - Imports EPUB, PDF, TXT, Markdown, and Highlight Recall state JSON files in the browser.
 - Accepts file picker import, drag/drop, manual paste, cleaned HTML paste, clipboard text import, and sample data.
 - Stores source documents, highlights, review state, activity, settings, and optional embeddings in browser storage.
-- Resurfaces due highlights with an SM-2-style spaced repetition scheduler.
+- Resurfaces due highlights with an SM-2-style spaced repetition scheduler. New highlights are due the same day; an import of more than 20 is shared over the next days, a week at most.
 - Searches highlights locally with MiniSearch, with optional browser sentence-transformer embeddings after the user builds the semantic index.
 - Exports and restores a versioned JSON state file for browser-to-browser portability.
 - Copies review cards, search results, and full state JSON to the clipboard when the browser allows clipboard access.

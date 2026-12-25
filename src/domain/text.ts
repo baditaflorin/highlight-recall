@@ -3,7 +3,9 @@ import { nowIso } from './date'
 import { createId } from './id'
 import { initialReviewState } from './spacedRepetition'
 
-const sentenceBreak = /(?<=[.!?])\s+(?=[A-Z0-9"'])/g
+// A new sentence starts with a capital of any alphabet (Ă, Ș, É, Ж...), a digit
+// or an opening quote.
+const sentenceBreak = /(?<=[.!?…])\s+(?=[\p{Lu}\p{N}"'„“«])/gu
 
 export function normalizeWhitespace(value: string) {
   return value.replace(/\s+/g, ' ').trim()

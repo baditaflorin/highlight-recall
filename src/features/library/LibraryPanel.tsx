@@ -12,6 +12,7 @@ import { useMemo, useState, type ClipboardEvent } from 'react'
 import { importErrorMessage, zeroHighlightMessage } from '../../domain/errors'
 import { copyText, downloadJson } from '../../domain/export'
 import { createSampleImport } from '../../domain/sample'
+import { firstReviewLabel } from '../../domain/spacedRepetition'
 import {
   buildLibraryState,
   parseLibraryState,
@@ -174,7 +175,7 @@ export function LibraryPanel({
 
     await onImport(withNote)
     setStatus(
-      `Added ${withNote.highlights.length} manual highlight${withNote.highlights.length === 1 ? '' : 's'}`,
+      `Added ${withNote.highlights.length} manual highlight${withNote.highlights.length === 1 ? '' : 's'}. ${firstReviewLabel(withNote.highlights.length)}`,
     )
     setManualText('')
     setManualNote('')
@@ -221,7 +222,9 @@ export function LibraryPanel({
         return
       }
       await onImport(result)
-      setStatus(`Imported ${result.highlights.length} highlights from clipboard`)
+      setStatus(
+        `Imported ${result.highlights.length} highlight${result.highlights.length === 1 ? '' : 's'} from clipboard. ${firstReviewLabel(result.highlights.length)}`,
+      )
     } catch {
       setStatus('Clipboard permission was blocked. Paste the text into the manual box instead.')
     }
@@ -269,7 +272,9 @@ export function LibraryPanel({
   async function loadSample() {
     const sample = createSampleImport()
     await onImport(sample)
-    setStatus(`Loaded ${sample.highlights.length} sample highlights`)
+    setStatus(
+      `Loaded ${sample.highlights.length} sample highlights. ${firstReviewLabel(sample.highlights.length)}`,
+    )
   }
 
   async function clearWithConfirmation() {
@@ -359,7 +364,9 @@ export function LibraryPanel({
                 onClick={async () => {
                   await onImport(staged)
                   setStaged(null)
-                  setStatus(`Imported ${staged.highlights.length} high-quality highlights`)
+                  setStatus(
+                    `Imported ${staged.highlights.length} highlight${staged.highlights.length === 1 ? '' : 's'}. ${firstReviewLabel(staged.highlights.length)}`,
+                  )
                 }}
               >
                 Confirm Import
@@ -451,7 +458,8 @@ export function LibraryPanel({
             <div>
               <strong>{document.title}</strong>
               <span>
-                {document.kind.toUpperCase()} · {document.highlightCount} highlights
+                {document.kind.toUpperCase()} · {document.highlightCount} highlight
+                {document.highlightCount === 1 ? '' : 's'}
               </span>
             </div>
           </article>

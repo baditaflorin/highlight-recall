@@ -9,6 +9,7 @@ type Props = {
 
 export function RecallForecast({ highlights }: Props) {
   const forecast = useMemo(() => recallForecast(highlights, 14), [highlights])
+  const total = forecast.reduce((sum, day) => sum + day.count, 0)
   const maxCount = useMemo(() => Math.max(...forecast.map((f) => f.count), 5), [forecast])
 
   return (
@@ -31,7 +32,7 @@ export function RecallForecast({ highlights }: Props) {
           const height = (day.count / maxCount) * 100
 
           return (
-            <div key={day.date} className="forecast-day" title={`${day.count} reviews on ${date.toLocaleDateString()}`}>
+            <div key={day.date} className="forecast-day" title={`${day.count} review${day.count === 1 ? '' : 's'} on ${date.toLocaleDateString()}`}>
               <div className="bar-wrapper">
                 <div 
                   className={`bar ${isToday ? 'is-today' : ''}`} 
@@ -51,7 +52,7 @@ export function RecallForecast({ highlights }: Props) {
       <div className="forecast-summary">
         <TrendingUp aria-hidden="true" className="text-gradient" />
         <p>
-          You have <strong>{forecast.reduce((a, b) => a + b.count, 0)}</strong> highlights scheduled for review over the next two weeks.
+          You have <strong>{total}</strong> highlight{total === 1 ? '' : 's'} scheduled for review over the next two weeks.
         </p>
       </div>
     </section>

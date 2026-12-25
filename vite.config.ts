@@ -15,10 +15,10 @@ function gitValue(command: string, fallback: string) {
   }
 }
 
-const commitSha = gitValue(
-  "git log --format=%h --invert-grep --grep='^build: publish pages assets' -1",
-  'dev',
-)
+// VITE_GIT_COMMIT: for a build on a machine that has the files but not the git history
+const commitSha =
+  process.env.VITE_GIT_COMMIT ||
+  gitValue("git log --format=%h --invert-grep --grep='^build: publish pages assets' -1", 'dev')
 
 // https://vite.dev/config/
 export default defineConfig({

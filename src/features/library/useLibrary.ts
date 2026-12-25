@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { scheduleNewHighlights } from '../../domain/spacedRepetition'
 import { createActivity } from '../../domain/state'
 import type { Activity, Highlight, SourceDocument } from '../../domain/types'
 import {
@@ -61,10 +62,10 @@ export function useLibrary() {
     async (document: SourceDocument, importedHighlights: Highlight[]) => {
       await saveImport(
         document,
-        importedHighlights,
+        scheduleNewHighlights(importedHighlights),
         createActivity(
           'import',
-          `Imported ${importedHighlights.length} highlights from ${document.fileName}`,
+          `Imported ${importedHighlights.length} highlight${importedHighlights.length === 1 ? '' : 's'} from ${document.fileName}`,
           document.title,
         ),
       )

@@ -13,6 +13,17 @@ describe('text extraction helpers', () => {
     expect(candidates[0]).toContain('useful review card')
   })
 
+  it('splits Romanian sentences that begin with a letter with a mark, in the new and the old spelling', () => {
+    const rest =
+      'a doua zi am spus pe dinafară tot ce am citit seara, rând după rând, fără să mă uit în caiet decât la urmă de tot.'
+    const starts = ['Ăsta', 'Âncă', 'În zori', 'Știam', 'Țin minte', 'Şi', 'Ţara', '„Da” și']
+    const text = starts.map((start) => `${start} ${rest}`).join(' ')
+
+    expect(splitIntoHighlightCandidates(text)).toEqual(starts.map((start) => `${start} ${rest}`))
+    // no split before a small letter
+    expect(splitIntoHighlightCandidates(`${starts[0]} ${rest} și ${rest}`)).toHaveLength(1)
+  })
+
   it('creates deterministic import shapes around generated IDs', () => {
     const result = buildImportResult({
       fileName: 'deep-work.epub',
